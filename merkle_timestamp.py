@@ -157,7 +157,9 @@ def cmd_verify(args):
         print(f"VERIFICATION FAILED: {e}", file=sys.stderr)
         return 1
     print(f"OK: entry {leaf['index']} verified — file hash {leaf['file_hash']} "
-          f"existed no later than {leaf['timestamp']}; root {root}")
+          f"was recorded in this log at {leaf['timestamp']} (the log-keeper's "
+          f"clock; not independent proof of time); root {root} — compare it "
+          f"with the root you published")
     return 0
 
 

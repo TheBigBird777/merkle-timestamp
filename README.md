@@ -43,8 +43,12 @@ directory containing the log (the proof records the log path as given to
 
 What a successful verification establishes:
 
-- the file with exactly that SHA-256 existed **no later than** the entry's
-  timestamp;
+- the log recorded a file with exactly that SHA-256 at the entry's
+  timestamp, **by the log-keeper's clock** (not independent proof of time;
+  see the first paragraph);
+- the root printed by `verify` is the log's current root: compare it with
+  a root you published earlier, since a log rebuilt from scratch verifies
+  against itself;
 - the log entry has not been altered since (its hash and chain link recompute);
 - no earlier log line has been edited (the whole chain is recomputed);
 - the entry is really in the tree committed to by the Merkle root (the
